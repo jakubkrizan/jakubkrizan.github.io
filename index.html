@@ -18,7 +18,10 @@
   section, footer { scroll-margin-top: 16px; }
   body {
     margin: 0;
-    background: var(--bg);
+    background-color: var(--bg);
+    /* faint dot grid over the whole site, same 26px rhythm as the hero grid but much quieter */
+    background-image: radial-gradient(rgba(20,22,31,.085) 1.3px, transparent 1.6px);
+    background-size: 26px 26px;
     color: var(--ink);
     font-family: Montserrat, Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -78,16 +81,22 @@
   .show {
     position: relative; display: block; aspect-ratio: 3 / 4;
     background: #e9ebf0; overflow: hidden;
-    box-shadow: 0 24px 48px -24px rgba(20,22,31,.35);
+    border: 1px solid #c3c7cf;
+    box-shadow: 0 1px 3px rgba(20,22,31,.12), 0 30px 60px -24px rgba(20,22,31,.5);
   }
   .slide {
     position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 0 9% 9%; opacity: 0; transform: translateX(14%);
-    transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1);
+    padding: 0 9% 9%; opacity: 0; z-index: 0; transform: scale(1.06);
+    transition: opacity 1.1s cubic-bezier(.4,0,.2,1), transform 1.8s cubic-bezier(.2,.7,.2,1);
+    will-change: opacity, transform;
   }
-  .slide.on { opacity: 1; transform: none; }
-  .slide.off { opacity: 0; transform: translateX(-14%); }
+  .slide.on { opacity: 1; z-index: 2; transform: none; }
+  .slide.off { opacity: 1; z-index: 1; transform: scale(.98); }
   .slide .art { position: absolute; inset: 0; }
+  /* soft dark vignette so the light slides never melt into the white page */
+  .slide:not(.dark) .art::after { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 75% at 50% 42%, transparent 40%, rgba(20,22,31,.16) 100%),
+                linear-gradient(to top, rgba(255,255,255,.88) 0%, rgba(255,255,255,.55) 30%, transparent 58%); }
   .slide .art svg { width: 100%; height: 100%; display: block; }
   .slide .txt { position: relative; }
   .slide .cat { font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
@@ -172,7 +181,8 @@
       radial-gradient(rgba(20,22,31,.28) 1.5px, transparent 1.8px),
       radial-gradient(ellipse 75% 75% at 50% 50%, #f6f7f9 0%, #eceef2 30%, #dfe2e8 62%, #cdd1d9 100%);
     background-size: 18px 18px, 100% 100%;
-    border: 1px solid #d3d6dd;
+    border: 1px solid #c9cdd5;
+    box-shadow: 0 1px 2px rgba(20,22,31,.06), 0 14px 28px -18px rgba(20,22,31,.35);
     display: flex;
     align-items: flex-end;
     padding: 18px;
@@ -207,8 +217,7 @@
     nav { gap: 20px; }
     .hero .wrap { padding-top: 64px; padding-bottom: 80px; grid-template-columns: 1fr; gap: 48px; }
     .dots { width: 100%; opacity: .22; }
-    .block { width: 100%; max-width: 360px; animation: none; }
-    .show { aspect-ratio: 4 / 3; }
+    .block { width: 100%; max-width: 320px; animation: none; }
     section { padding: 72px 0; }
     .project { grid-template-columns: 1fr; gap: 16px; }
     .cols { grid-template-columns: 1fr; }
@@ -396,15 +405,15 @@
            '<rect x="160" y="194" width="64" height="8" rx="4" fill="#ec5638"/><rect x="160" y="210" width="48" height="6" rx="3" fill="#3a3a42"/>' +
            '<g transform="translate(40 90) scale(1.5)">' + cutexIcon + '</g></svg>' },
     { title: 'Thumbnails', cat: 'Graphic design', soon: true,
-      art: '<svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#f0e9df"/>' +
+      art: '<svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#e6d9c6"/>' +
            '<rect x="40" y="60" width="220" height="124" fill="#14161f"/><rect x="56" y="118" width="110" height="20" fill="#ffd23f"/><rect x="56" y="144" width="80" height="20" fill="#fff"/>' +
            '<circle cx="214" cy="122" r="40" fill="#e4572e"/><rect x="40" y="198" width="104" height="58" fill="#14161f" opacity=".14"/><rect x="156" y="198" width="104" height="58" fill="#14161f" opacity=".14"/></svg>' },
     { title: 'Branding', cat: 'Graphic design', soon: true,
-      art: '<svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#e6ecf5"/>' +
+      art: '<svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#d3ddeb"/>' +
            '<circle cx="150" cy="130" r="66" fill="none" stroke="#14161f" stroke-width="14"/><circle cx="150" cy="130" r="24" fill="#3d5afe"/>' +
            '<rect x="96" y="226" width="20" height="20" fill="#14161f"/><rect x="124" y="226" width="20" height="20" fill="#3d5afe"/><rect x="152" y="226" width="20" height="20" fill="#9fb0ff"/><rect x="180" y="226" width="20" height="20" fill="#fff" stroke="#14161f" stroke-width="2"/></svg>' },
     { title: 'Roblox games', cat: 'Apps & AI tools', soon: true,
-      art: '<svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#e3f1e8"/>' +
+      art: '<svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#cbe3d4"/>' +
            '<g transform="translate(150 140)"><path d="M0-70L60-35V35L0 70L-60 35V-35Z" fill="#2fbf71"/><path d="M0-70L60-35L0 0L-60-35Z" fill="#7be0a6"/><path d="M0 0L60-35V35L0 70Z" fill="#1f8f53"/></g>' +
            '<rect x="210" y="222" width="34" height="34" fill="#14161f" transform="rotate(15 227 239)"/></svg>' }
   ];
@@ -428,7 +437,7 @@
     if (k === cur) { restart(); return; }
     var prev = els[cur];
     prev.classList.remove('on'); prev.classList.add('off');
-    setTimeout(function () { prev.classList.remove('off'); }, 900);
+    setTimeout(function () { prev.classList.remove('off'); }, 1400);
     cur = k; els[cur].classList.add('on');
     paint(); restart();
   }
