@@ -41,7 +41,10 @@
   nav a:hover { border-color: var(--accent); }
 
   /* hero */
-  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--bg); }   /* own dot grid only - covers the site-wide one so dots never double up */
+  /* the hero uses the ONE site-wide dot grid (so dots can never double up): a white veil hides it behind the text on the left */
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
+    background: linear-gradient(to right, var(--bg) 0%, var(--bg) 38%, rgba(255,255,255,.6) 55%, rgba(255,255,255,0) 75%); }
+  .hero .dots { display: none; }
   .hero .wrap { position: relative; z-index: 1; padding-top: 96px; padding-bottom: 110px;
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 64px; align-items: center; }
   .hero h1 {
