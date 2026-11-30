@@ -20,7 +20,7 @@
     margin: 0;
     background-color: var(--bg);
     /* faint dot grid over the whole site, same 26px rhythm as the hero grid but much quieter */
-    background-image: radial-gradient(rgba(20,22,31,.085) 1.3px, transparent 1.6px);
+    background-image: radial-gradient(rgba(20,22,31,.16) 1.4px, transparent 1.7px);
     background-size: 26px 26px;
     color: var(--ink);
     font-family: Montserrat, Helvetica, Arial, sans-serif;
@@ -127,7 +127,10 @@
   }
 
   /* sections */
-  section { padding: 110px 0; border-bottom: 1px solid var(--line); }
+  section { padding: 110px 0; border-bottom: 1px solid var(--line);
+    /* a soft white veil over the site-wide dots: quiet behind the text, clearer toward the edges, alternating sides */
+    background: radial-gradient(ellipse 65% 80% at 28% 50%, rgba(255,255,255,.88) 0%, rgba(255,255,255,.55) 55%, rgba(255,255,255,0) 100%); }
+  section:nth-of-type(even) { background: radial-gradient(ellipse 65% 80% at 72% 50%, rgba(255,255,255,.88) 0%, rgba(255,255,255,.55) 55%, rgba(255,255,255,0) 100%); }
   .label { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 20px; }
   h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; line-height: 1.15; margin: 0 0 56px; max-width: 640px; }
 
