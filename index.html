@@ -166,9 +166,13 @@
   }
   .tile {
     position: relative;
-    background: #f3f4f7;
-    background-image: radial-gradient(#a9acb7 1.5px, transparent 1.8px);
-    background-size: 18px 18px;
+    background-color: #e4e6eb;
+    /* dot grid on a grey gradient: the darker end keeps tiles visible on washed-out screens */
+    background-image:
+      radial-gradient(rgba(20,22,31,.28) 1.5px, transparent 1.8px),
+      linear-gradient(155deg, #f1f2f5 0%, #dcdfe5 55%, #c9cdd5 100%);
+    background-size: 18px 18px, 100% 100%;
+    border: 1px solid #d3d6dd;
     display: flex;
     align-items: flex-end;
     padding: 18px;
