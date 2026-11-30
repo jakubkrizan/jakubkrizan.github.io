@@ -32,7 +32,7 @@
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
 
   /* nav */
-  header { position: relative; z-index: 2; }
+  header { position: relative; z-index: 2; background: var(--bg); }
   header .wrap { display: flex; align-items: center; justify-content: space-between; height: 88px; gap: 24px; }
   .logo { font-weight: 800; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; }
   .logo::after { content: "."; color: var(--accent); }
@@ -41,7 +41,7 @@
   nav a:hover { border-color: var(--accent); }
 
   /* hero */
-  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--bg); }   /* own dot grid only - covers the site-wide one so dots never double up */
   .hero .wrap { position: relative; z-index: 1; padding-top: 96px; padding-bottom: 110px;
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 64px; align-items: center; }
   .hero h1 {
