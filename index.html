@@ -69,57 +69,56 @@
             mask-image: linear-gradient(to left, #000 35%, transparent 100%);
     opacity: .5;
   }
+  /* hero slideshow of work */
   .block {
     position: absolute;
-    right: 8%;
-    top: 18%;
-    width: 22%;
-    height: 64%;
-    perspective: 900px;
+    right: 7%;
+    top: 14%;
+    width: 25%;
+    height: 72%;
+    display: flex; flex-direction: column; gap: 18px;
     animation: float 7s ease-in-out infinite;
   }
-  .block .card {
-    position: absolute; inset: 0;
-    background: linear-gradient(160deg, #eef0f4, #d9dce4);
+  .show {
+    position: relative; flex: 1; display: block;
     clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%, 0 22%);
-    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform .25s ease-out;
-    overflow: hidden;
+    background: #e9ebf0; overflow: hidden;
   }
-  /* glossy light that follows the cursor */
-  .block .card::before {
-    content: ""; position: absolute; inset: 0;
-    background: radial-gradient(240px circle at var(--mx, 70%) var(--my, 30%), rgba(255,255,255,.9), transparent 60%);
-    mix-blend-mode: soft-light; opacity: .9;
+  .slide {
+    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 9% 9%; opacity: 0; transform: translateX(14%);
+    transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1);
   }
-  /* slow diagonal shine sweep */
-  .block .card::after {
-    content: ""; position: absolute; top: -50%; left: -120%; width: 60%; height: 200%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
-    transform: rotate(18deg);
-    animation: sweep 6s ease-in-out infinite;
-  }
-  .block .mono {
-    position: absolute; left: 14%; bottom: 10%; right: 12%;
-    font-weight: 800; color: var(--ink);
-  }
-  .block .mono b { display: block; font-size: clamp(40px, 6vw, 92px); line-height: .9; letter-spacing: -.03em; }
-  .block .mono span { display: block; margin-top: 14px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-  .block .mono .rot { display: inline-block; min-width: 9ch; color: var(--ink); transition: opacity .35s, transform .35s; }
-  .block .mono .rot.out { opacity: 0; transform: translateY(6px); }
-  .block .corner { position: absolute; top: 9%; right: 10%; width: 34px; height: 34px; border: 2px solid var(--ink); border-radius: 50%;
-    display: grid; place-items: center; }
-  .block .corner::after { content: ""; width: 8px; height: 8px; background: var(--ink); border-radius: 50%; animation: pulse 2.4s ease-in-out infinite; }
-  @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
-  @keyframes sweep { 0%, 55% { left: -120%; } 100% { left: 160%; } }
-  @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.4); opacity: .4; } }
+  .slide.on { opacity: 1; transform: none; }
+  .slide.off { opacity: 0; transform: translateX(-14%); }
+  .slide .art { position: absolute; inset: 0; }
+  .slide .art svg { width: 100%; height: 100%; display: block; }
+  .slide .txt { position: relative; }
+  .slide .cat { font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
+  .slide h3 { margin: 6px 0 0; font-size: clamp(22px, 2.4vw, 34px); font-weight: 800; line-height: 1.05; }
+  .slide .soon-tag { display: inline-block; margin-top: 10px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    padding: 4px 8px; border: 1.5px solid currentColor; opacity: .75; }
+  .slide.dark { color: #fff; }
+  /* progress bar along the bottom of the card = the timer */
+  .show .bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: rgba(20,22,31,.12); z-index: 1; }
+  .show .bar i { display: block; height: 100%; width: 0; background: #d6402a; }
+  .show .bar i.run { animation: fill var(--t, 4s) linear forwards; }
+  .show:hover .bar i.run { animation-play-state: paused; }
+  .show-foot { display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .show-foot .count { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .show-foot .dots-nav { margin-left: auto; display: flex; gap: 8px; }
+  .show-foot button { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; padding: 0; cursor: pointer; transition: background .2s, transform .2s; }
+  .show-foot button.on { background: var(--ink); transform: scale(1.15); }
+  @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+  @keyframes fill { to { width: 100%; } }
 
   /* scroll reveal: in when scrolled into view, out again when it leaves - both directions */
   .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
-    .block, .block .card::after, .block .corner::after { animation: none; }
+    .block { animation: none; }
+    .slide { transition: none; }
   }
 
   /* sections */
@@ -266,7 +265,10 @@
 
 <div class="hero">
   <div class="dots"></div>
-  <div class="block" aria-hidden="true"><div class="card"><div class="corner"></div><div class="mono"><b>JK</b><span>Design · <span class="rot">Apps</span></span></div></div></div>
+  <div class="block">
+    <a class="show" href="#work" aria-label="Projects slideshow"><span class="bar"><i></i></span></a>
+    <div class="show-foot"><span>Projects</span><span class="count">01 / 04</span><span class="dots-nav"></span></div>
+  </div>
   <div class="wrap">
     <p class="label">Graphic designer &amp; builder</p>
     <h1>Creative design meets smart technology</h1>
@@ -389,25 +391,71 @@
   els.forEach(function (el) { io.observe(el); });
 })();
 
-// hero card: tilts toward the cursor with a moving light, plus a rotating word
+// hero slideshow: shows my work, turns by itself, pauses on hover, dots to jump
 (function () {
-  var block = document.querySelector('.block'), card = block && block.querySelector('.card'), hero = document.querySelector('.hero');
-  if (!card) return;
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!still) hero.addEventListener('pointermove', function (e) {
-    var r = card.getBoundingClientRect();
-    var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    card.style.setProperty('--ry', ((x - .5) * 18).toFixed(2) + 'deg');
-    card.style.setProperty('--rx', ((.5 - y) * 14).toFixed(2) + 'deg');
-    card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-    card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+  var show = document.querySelector('.show'); if (!show) return;
+  var cutexIcon = '<rect width="64" height="64" rx="15" fill="#0b0b0d"/><circle cx="32" cy="32" r="22" fill="#14070a" stroke="#d6402a" stroke-width="2.5"/><path d="M23.5 23.5L40.5 40.5M40.5 23.5L23.5 40.5" stroke="#ec5638" stroke-width="6" stroke-linecap="round"/>';
+  var grid = '';
+  for (var r = 0; r < 9; r++) for (var c = 0; c < 6; c++) grid += '<circle cx="' + (25 + c * 50) + '" cy="' + (25 + r * 50) + '" r="2"/>';
+  // to add real work later: give a slide  img: 'images/name.jpg'  instead of art
+  var slides = [
+    { title: 'Cutex', cat: 'Desktop app · 2026', dark: true, href: 'https://jakubkrizan.github.io/cutex-site/',
+      art: '<svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#0d0d10"/>' +
+           '<g opacity=".22" fill="#d6402a">' + grid + '</g>' +
+           '<rect x="150" y="60" width="104" height="186" rx="14" fill="#18181d" stroke="#2a2a31"/><rect x="160" y="74" width="84" height="110" rx="8" fill="#26262d"/>' +
+           '<rect x="160" y="194" width="64" height="8" rx="4" fill="#ec5638"/><rect x="160" y="210" width="48" height="6" rx="3" fill="#3a3a42"/>' +
+           '<g transform="translate(40 90) scale(1.5)">' + cutexIcon + '</g></svg>' },
+    { title: 'Thumbnails', cat: 'Graphic design', soon: true,
+      art: '<svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#f0e9df"/>' +
+           '<rect x="40" y="60" width="220" height="124" fill="#14161f"/><rect x="56" y="118" width="110" height="20" fill="#ffd23f"/><rect x="56" y="144" width="80" height="20" fill="#fff"/>' +
+           '<circle cx="214" cy="122" r="40" fill="#e4572e"/><rect x="40" y="198" width="104" height="58" fill="#14161f" opacity=".14"/><rect x="156" y="198" width="104" height="58" fill="#14161f" opacity=".14"/></svg>' },
+    { title: 'Branding', cat: 'Graphic design', soon: true,
+      art: '<svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#e6ecf5"/>' +
+           '<circle cx="150" cy="130" r="66" fill="none" stroke="#14161f" stroke-width="14"/><circle cx="150" cy="130" r="24" fill="#3d5afe"/>' +
+           '<rect x="96" y="226" width="20" height="20" fill="#14161f"/><rect x="124" y="226" width="20" height="20" fill="#3d5afe"/><rect x="152" y="226" width="20" height="20" fill="#9fb0ff"/><rect x="180" y="226" width="20" height="20" fill="#fff" stroke="#14161f" stroke-width="2"/></svg>' },
+    { title: 'Roblox games', cat: 'Apps & AI tools', soon: true,
+      art: '<svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#e3f1e8"/>' +
+           '<g transform="translate(150 140)"><path d="M0-70L60-35V35L0 70L-60 35V-35Z" fill="#2fbf71"/><path d="M0-70L60-35L0 0L-60-35Z" fill="#7be0a6"/><path d="M0 0L60-35V35L0 70Z" fill="#1f8f53"/></g>' +
+           '<rect x="210" y="222" width="34" height="34" fill="#14161f" transform="rotate(15 227 239)"/></svg>' }
+  ];
+  var n = slides.length, cur = 0, T = 4000, bar = show.querySelector('.bar i');
+  var nav = document.querySelector('.dots-nav'), count = document.querySelector('.show-foot .count');
+  slides.forEach(function (s, k) {
+    var el = document.createElement('div');
+    el.className = 'slide' + (s.dark ? ' dark' : '') + (k === 0 ? ' on' : '');
+    var art = s.img ? '<img src="' + s.img + '" alt="" style="width:100%;height:100%;object-fit:cover">' : s.art;
+    el.innerHTML = '<div class="art">' + art + '</div><div class="txt"><div class="cat">' + s.cat + '</div><h3>' + s.title + '</h3>' +
+                   (s.soon ? '<span class="soon-tag">Coming soon</span>' : '') + '</div>';
+    show.insertBefore(el, show.querySelector('.bar'));
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show ' + s.title);
+    b.addEventListener('click', function () { go(k); });
+    nav.appendChild(b);
   });
-  hero.addEventListener('pointerleave', function () { ['--rx', '--ry'].forEach(function (p) { card.style.setProperty(p, '0deg'); }); });
-  var words = ['Apps', 'Branding', 'AI tools', 'Thumbnails', 'Games'], i = 0, rot = card.querySelector('.rot');
-  if (!still) setInterval(function () {
-    rot.classList.add('out');
-    setTimeout(function () { i = (i + 1) % words.length; rot.textContent = words[i]; rot.classList.remove('out'); }, 350);
-  }, 2200);
+  var els = show.querySelectorAll('.slide'), dots = nav.querySelectorAll('button');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(k) {
+    k = (k + n) % n;
+    if (k === cur) { restart(); return; }
+    var prev = els[cur];
+    prev.classList.remove('on'); prev.classList.add('off');
+    setTimeout(function () { prev.classList.remove('off'); }, 900);
+    cur = k; els[cur].classList.add('on');
+    paint(); restart();
+  }
+  function paint() {
+    dots.forEach(function (d, k) { d.classList.toggle('on', k === cur); });
+    count.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+    show.href = slides[cur].href || '#work';
+    show.setAttribute('aria-label', 'Project: ' + slides[cur].title);
+  }
+  function restart() {
+    bar.classList.remove('run'); void bar.offsetWidth;
+    if (still) return;
+    bar.style.setProperty('--t', T + 'ms'); bar.classList.add('run');
+  }
+  // the filling bar is the timer, so hovering (which pauses the bar) also pauses the slideshow
+  bar.addEventListener('animationend', function () { go(cur + 1); });
+  paint(); restart();
 })();
 </script>
 </body>
