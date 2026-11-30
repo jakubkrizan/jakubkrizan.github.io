@@ -37,14 +37,15 @@
 
   /* hero */
   .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
-  .hero .wrap { position: relative; z-index: 1; padding-top: 110px; padding-bottom: 130px; }
+  .hero .wrap { position: relative; z-index: 1; padding-top: 96px; padding-bottom: 110px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 64px; align-items: center; }
   .hero h1 {
-    font-size: clamp(44px, 7vw, 84px);
-    line-height: 1.08;
+    font-size: clamp(40px, 5.4vw, 76px);
+    line-height: 1.06;
     font-weight: 800;
     letter-spacing: -0.01em;
     margin: 0;
-    max-width: 760px;
+    max-width: 680px;
   }
   .hero .tag { margin: 36px 0 0; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 12px; }
   .hero .tag::before { content: ""; width: 6px; height: 6px; background: var(--ink); border-radius: 50%; }
@@ -71,18 +72,13 @@
   }
   /* hero slideshow of work */
   .block {
-    position: absolute;
-    right: 7%;
-    top: 14%;
-    width: 25%;
-    height: 72%;
-    display: flex; flex-direction: column; gap: 18px;
+    display: flex; flex-direction: column; gap: 16px;
     animation: float 7s ease-in-out infinite;
   }
   .show {
-    position: relative; flex: 1; display: block;
-    clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%, 0 22%);
+    position: relative; display: block; aspect-ratio: 3 / 4;
     background: #e9ebf0; overflow: hidden;
+    box-shadow: 0 24px 48px -24px rgba(20,22,31,.35);
   }
   .slide {
     position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
@@ -100,8 +96,8 @@
     padding: 4px 8px; border: 1.5px solid currentColor; opacity: .75; }
   .slide.dark { color: #fff; }
   /* progress bar along the bottom of the card = the timer */
-  .show .bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: rgba(20,22,31,.12); z-index: 1; }
-  .show .bar i { display: block; height: 100%; width: 0; background: #d6402a; }
+  .show .bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: rgba(255,255,255,.35); z-index: 1; }
+  .show .bar i { display: block; height: 100%; width: 0; background: #8d909b; }
   .show .bar i.run { animation: fill var(--t, 4s) linear forwards; }
   .show:hover .bar i.run { animation-play-state: paused; }
   .show-foot { display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
@@ -159,7 +155,8 @@
   .col ul { list-style: none; margin: 0; padding: 0; font-size: 14px; font-weight: 600; }
   .col li { padding: 12px 0; border-top: 1px solid var(--line); }
 
-  .group { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 16px; }
+  .group { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 18px; }
+  .group + .project { margin-top: 0; }
 
   .gallery {
     display: grid;
@@ -188,21 +185,12 @@
   .tile.wide { grid-column: span 2; }
   .soon { font-size: 14px; font-weight: 600; color: var(--muted); margin: 20px 0 72px; }
 
-  .logos { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-  .logo-slot {
-    height: 120px;
-    display: grid;
-    place-items: center;
-    border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: #8d909b;
-  }
-  #collabs .soon { margin: 28px 0 0; }
-  #collabs .soon .more { margin: 0 0 0 12px; color: var(--ink); white-space: nowrap; }
+  .contact h2 { margin-bottom: 20px; }
+  .contact p { margin: 0 0 36px; font-size: 18px; line-height: 1.7; color: var(--muted); max-width: 560px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(20,22,31,.6); }
+  .btn span { transition: transform .15s; }
+  .btn:hover span { transform: translateX(4px); }
 
   .about p:not(.label) { font-size: 20px; line-height: 1.7; max-width: 720px; margin: 0; }
 
@@ -213,13 +201,13 @@
   @media (max-width: 800px) {
     .wrap { padding: 0 20px; }
     nav { gap: 20px; }
-    .hero .wrap { padding-top: 64px; padding-bottom: 80px; }
+    .hero .wrap { padding-top: 64px; padding-bottom: 80px; grid-template-columns: 1fr; gap: 48px; }
     .dots { width: 100%; opacity: .22; }
-    .block { display: none; }
+    .block { width: 100%; max-width: 360px; animation: none; }
+    .show { aspect-ratio: 4 / 3; }
     section { padding: 72px 0; }
     .project { grid-template-columns: 1fr; gap: 16px; }
     .cols { grid-template-columns: 1fr; }
-    .logos { grid-template-columns: 1fr 1fr; }
     .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; }
     .tile.wide { grid-column: span 2; }
     .col, .col + .col { padding: 40px 0; border-left: 0; }
@@ -243,8 +231,8 @@
     .gallery { gap: 10px; grid-auto-rows: 120px; }
     .tile { padding: 12px; }
     .tile span { font-size: 11px; padding: 5px 8px; }
-    .logo-slot { height: 90px; }
-    #collabs .soon .more { display: inline-block; margin: 10px 0 0; }
+    .contact p { font-size: 16px; }
+    .btn { width: 100%; justify-content: center; }
     footer .wrap { flex-direction: column; gap: 8px; }
   }
 </style>
@@ -265,11 +253,8 @@
 
 <div class="hero">
   <div class="dots"></div>
-  <div class="block">
-    <a class="show" href="#work" aria-label="Projects slideshow"><span class="bar"><i></i></span></a>
-    <div class="show-foot"><span>Projects</span><span class="count">01 / 04</span><span class="dots-nav"></span></div>
-  </div>
   <div class="wrap">
+    <div class="intro">
     <p class="label">Graphic designer &amp; builder</p>
     <h1>Creative design meets smart technology</h1>
     <div class="tags">
@@ -278,6 +263,11 @@
       <p class="tag">Faster results with AI</p>
     </div>
     <a class="more" href="#work">See my projects</a>
+    </div>
+    <div class="block">
+      <a class="show" href="#work" aria-label="Projects slideshow"><span class="bar"><i></i></span></a>
+      <div class="show-foot"><span>Projects</span><span class="count">01 / 04</span><span class="dots-nav"></span></div>
+    </div>
   </div>
 </div>
 
@@ -317,7 +307,7 @@
       <p class="label">Projects</p>
       <h2>Things I've made</h2>
 
-      <h4 class="group">Graphic design</h4>
+      <h3 class="group">Graphic design</h3>
       <div class="gallery">
         <div class="tile tall"><span>Branding</span></div>
         <div class="tile"><span>Thumbnails</span></div>
@@ -326,7 +316,7 @@
       </div>
       <p class="soon">Design work coming soon.</p>
 
-      <h4 class="group">Apps &amp; AI tools</h4>
+      <h3 class="group">Apps &amp; AI tools</h3>
       <div class="project">
         <a class="app-icon" href="https://jakubkrizan.github.io/cutex-site/" title="Open the Cutex website">
           <svg viewBox="0 0 64 64" aria-label="Cutex"><rect width="64" height="64" rx="15" fill="#0b0b0d"/><circle cx="32" cy="32" r="22" fill="#14070a" stroke="#d6402a" stroke-width="2.5"/><path d="M23.5 23.5L40.5 40.5M40.5 23.5L23.5 40.5" stroke="#ec5638" stroke-width="6" stroke-linecap="round"/></svg>
@@ -348,26 +338,22 @@
   <section id="about" class="about">
     <div class="wrap">
       <p class="label">About</p>
+      <h2>A designer who builds</h2>
       <p>I'm a graphic designer who loves art. I make content and build side projects with AI, and I bring the same eye for design to the apps I make as to the graphics.</p>
     </div>
   </section>
 
-  <section id="collabs">
+  <section id="contact" class="contact">
     <div class="wrap">
-      <p class="label">Collaborations</p>
-      <h2>People and brands I've worked with</h2>
-      <div class="logos">
-        <div class="logo-slot">Your logo</div>
-        <div class="logo-slot">Your logo</div>
-        <div class="logo-slot">Your logo</div>
-        <div class="logo-slot">Your logo</div>
-      </div>
-      <p class="soon">No collaborations yet. Want to be the first? <a class="more" href="https://github.com/jakubkrizan">Get in touch</a></p>
+      <p class="label">Contact</p>
+      <h2>Have a project in mind?</h2>
+      <p>Branding, thumbnails or an app built with AI - I'm open to my first collaborations. Send me a message and let's make something good.</p>
+      <a class="btn" href="https://github.com/jakubkrizan">Get in touch <span>&rarr;</span></a>
     </div>
   </section>
 </main>
 
-<footer id="contact">
+<footer>
   <div class="wrap">
     <span>© 2026 Jakub Križan</span>
     <a href="https://github.com/jakubkrizan">github.com/jakubkrizan</a>
@@ -377,12 +363,12 @@
 <script>
 // scroll reveal (re-plays when scrolling back up)
 (function () {
-  var sel = '.hero .label, .hero h1, .hero .tags, .hero .more, .label, h2, .col, .group, .tile, .soon, .project, .about p, .logo-slot, footer .wrap';
+  var sel = '.hero .label, .hero h1, .hero .tags, .hero .more, .label, h2, .col, .group, .tile, .soon, .project, .about p, .contact p, .btn, .block, footer .wrap';
   var els = document.querySelectorAll(sel);
   els.forEach(function (el) {
     el.classList.add('reveal');
     var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-    if (el.matches('.tile, .logo-slot, .col')) el.style.setProperty('--d', (sib % 4) * 0.08 + 's');
+    if (el.matches('.tile, .col')) el.style.setProperty('--d', (sib % 4) * 0.08 + 's');
   });
   if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (entries) {
