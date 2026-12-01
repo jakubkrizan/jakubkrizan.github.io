@@ -224,7 +224,7 @@
   .soon { font-size: 14px; font-weight: 600; color: var(--muted); margin: 20px 0 72px; }
 
   .contact h2 { margin-bottom: 20px; }
-  .contact p { margin: 0 0 36px; font-size: 18px; line-height: 1.7; color: var(--muted); max-width: 560px; }
+  .contact p:not(.label) { margin: 0 0 36px; font-size: 18px; line-height: 1.7; color: var(--muted); max-width: 560px; }
   .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; transition: transform .15s, box-shadow .15s; }
   .btn:hover { transform: translateY(-2px); background: var(--accent); box-shadow: 0 12px 26px -10px rgba(20,22,31,.45); }
   .btn span { transition: transform .15s; }
@@ -269,7 +269,7 @@
     .gallery { gap: 10px; grid-auto-rows: 120px; }
     .tile { padding: 12px; }
     .tile span { font-size: 11px; padding: 5px 8px; }
-    .contact p { font-size: 16px; }
+    .contact p:not(.label) { font-size: 16px; }
     .btn { width: 100%; justify-content: center; }
     footer .wrap { flex-direction: column; gap: 8px; }
   }
